@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第九百二十八章 · 守夜 - 万古第一执刀人</title>
+<style>
+  :root{--bg:#FBF7F0;--card:#FFFDF8;--ink:#2B2620;--muted:#8A7F70;--accent:#A8503A;--gold:#C9A227;--line:#E7DDCF}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9;font-size:17px}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 56px}
+  h1{font-size:1.55em;font-weight:700;margin:8px 0 22px;letter-spacing:.5px}
+  p{margin:0 0 1.15em;text-align:justify}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}
+  .pager a,.pager .pager-disabled{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--accent);font-size:.9em;background:var(--card)}
+  .pager .pager-disabled{color:var(--muted);opacity:.6;border-style:dashed}
+  .resume-tip{background:#FDF3E0;border:1px solid var(--gold);border-left:4px solid var(--gold);color:var(--muted);font-size:.85em;border-radius:10px;padding:10px 16px;margin-bottom:20px}
+  .resume-tip a{color:var(--accent);font-weight:700;text-decoration:none}
+  .bookmark-btn{position:fixed;right:16px;bottom:150px;z-index:60;border:none;cursor:pointer;background:var(--gold);color:#3A2E12;font-size:.82em;padding:9px 14px;border-radius:999px;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  .bookmark-btn:active{transform:scale(.96)}
+
+  @media(max-width:640px){
+    .wrap{padding-bottom:130px}
+    body{font-size:16px}
+  }
+
+  /* ===== 沉浸阅读：触屏呼出工具栏（参照手机阅读器交互） ===== */
+  #topBar{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;gap:8px;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;
+    background:linear-gradient(180deg,rgba(251,247,240,.98) 0%,rgba(251,247,240,.94) 52%,rgba(251,247,240,.62) 80%,rgba(251,247,240,0) 100%);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    font-family:inherit;transform:translateY(-108%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+  #botBar{position:fixed;bottom:0;left:0;right:0;z-index:80;display:flex;flex-direction:column;gap:10px;
+    padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(0deg,rgba(251,247,240,.98) 0%,rgba(251,247,240,.94) 54%,rgba(251,247,240,.6) 82%,rgba(251,247,240,0) 100%);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    font-family:inherit;transform:translateY(108%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+  body.ui-show #topBar,body.ui-show #botBar{transform:translateY(0)}
+  .rbtn{border:1px solid var(--line);background:#fff;color:var(--accent);font-family:inherit;
+    font-size:.88em;padding:10px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;
+    text-align:center;display:inline-block;box-sizing:border-box}
+  .rbtn:active{transform:scale(.95)}
+  .rbtn.gold{background:linear-gradient(140deg,#E7C9A0 0%,#B5532E 66%,#8E4324 100%);
+    color:#FFF9F0;border-color:transparent;box-shadow:0 4px 14px rgba(181,83,46,.28);font-weight:700}
+  .rbtn.off{opacity:.5;pointer-events:none;border-style:dashed}
+  #topBar .tb-title{flex:1;text-align:center;font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;
+    font-size:.95em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #topBar .tb-spacer{flex:0 0 62px}
+  #botBar .row{display:flex;align-items:center;gap:8px}
+  #botBar .row .rbtn,#botBar .row .bookmark-btn{flex:1;min-width:0}
+  #progRow{display:flex;align-items:center;gap:10px}
+  #rProg{flex:1;min-width:0;height:16px;accent-color:var(--accent);margin:0;pointer-events:auto;cursor:pointer}
+  #rPct{font-size:.78em;color:var(--muted);min-width:34px;text-align:right}
+  #rCh{font-size:.78em;color:var(--muted);min-width:44px}
+  /* 书签按钮移进底栏，取消原来的悬浮定位 */
+  .bookmark-btn{position:static;border:1px solid var(--gold);background:var(--gold);color:#3A2E12;
+    font-size:.82em;padding:9px 10px;border-radius:999px;box-shadow:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>第九百二十八章 · 守夜</h1>
+  <p>十月十九，阴。风从北边来，枣树上剩的几片叶子被吹得贴在枝上，翻不过来。</p>
+  <p>白眉毛一早说，风要转北，转北就要冷三日。</p>
+  <p>柳阿棠把棚下的锅挪到背风的一头，锅底下垫了三块砖，砖是从砖堆东边捡的碎砖。</p>
+  <p>“锅挪了，人就得跟着挪。”柳阿棠说。</p>
+  <p>“锅挪了，火还在原地。”他说。</p>
+  <p>晌午过后，坡道口上来四个人。</p>
+  <p>四个人都穿短打，手里拿着家伙：两根锹把，一根杠子，一卷麻绳。走在前头的那个脸黑，脖子上有一道旧痕，是绳子勒的。</p>
+  <p>“清砖。”黑脸的说，“庄上让来清砖。”</p>
+  <p>里正从棚下出来，板子夹在腋下。“清什么砖。”</p>
+  <p>“枣树东边那四垛。”黑脸的说，“墙拆完的砖，堆在坡上不像话。庄上让码回墙根去。”</p>
+  <p>“砖数过了。”里正说，“一千一百八十块，一块一块数过的。”</p>
+  <p>“数过也是庄上的砖。”</p>
+  <p>“砖是从公地上拆下来的。”里正说，“那块地在册上写着一个公字。公地上拆下来的砖，认官不认庄。”</p>
+  <p>“墙是庄上砌的。”</p>
+  <p>“墙是庄上砌的，砖是官窑出的。”里正说，“官砖出窑有单，一张单一百块。你要清砖，先把单拿出来。”</p>
+  <p>黑脸的没有答。他把手里那卷麻绳往地上一扔，绳子散开，绳头搭在砖上。</p>
+  <p>他站在砖堆东边。手里没有家伙，枣木棍靠在垛脚上。</p>
+  <p>“砖可以清。”他说，“窝不能清。”</p>
+  <p>“什么窝。”</p>
+  <p>陈九是叫人扶上来的，坐在砖堆西边的石头上，两只手插在袖子里。他把三个窝瞧了一遍，瞧得很慢。</p>
+  <p>“窝选得好。”陈九说，“背风，靠着垛，离沟近。选窝的人懂砖。”</p>
+  <p>“懂砖。”</p>
+  <p>“不懂砖的人，窝铺在垛南边。”陈九说，“南边看着向阳，其实风从垛顶上翻下来，正灌脖子。</p>
+  <p>这三个窝铺在东边，风从垛角上过去，绕开了。”</p>
+  <p>他往旁边让了半步。砖堆底下露出三个窝：稻草铺的，一窝挨着一窝，最里头那一个窝的稻草上，扣着一只碗，碗口朝下。</p>
+  <p>黑脸的走过去，抬脚把碗踢了一下。碗翻过来，磕在砖棱上，碗沿缺了一块釉。</p>
+  <p>他弯腰把碗捡起来，看了看碗底，又扔回稻草里。</p>
+  <p>“一个破碗。”黑脸的说。</p>
+  <p>“锔过三个钉的碗。”他说，“锔过的碗不扔。不扔，就要回来取。”</p>
+  <p>黑脸的没有接话。</p>
+  <p>他招手，后头三个人上来，一个人抱稻草，一个人拿锹把往窝里戳，第三个人去搬垛脚的砖，要把抽出来的那三块补回去。</p>
+  <p>他走过去，站在窝前。</p>
+  <p>“这三块砖是我抽的。”他说，“这个凹是我留的。”</p>
+  <p>“庄上的砖，庄上补。”</p>
+  <p>“补了，窝就没了。”</p>
+  <p>“你是谁。”黑脸的问。</p>
+  <p>“守碑人。”</p>
+  <p>“守碑人管碑。”黑脸的说，“管不到砖。”</p>
+  <p>“砖砌的是井。”他说，“井在碑底下。碑、井、砖，一样。”</p>
+  <p>“窝本来就不该有。”黑脸的说，“坡上是官地，官地上不准住人。”</p>
+  <p>“没人住。”他说，“三个窝，一个人也没有。”</p>
+  <p>“没有人才要填。”</p>
+  <p>锹把横扫过来。</p>
+  <p>这一下从侧面来，打在后背上，从肩胛下头到腰，一条。他往前倾了半步，两只手撑住垛脚，撑住了。</p>
+  <p>他开阙六重，六重的气在掌心里打转，转得再急也转不出掌口。</p>
+  <p>掌口封着，封成一块死肉；气出不去，也帮不上手，撑住垛脚的是两条腿，腿在底下卸力，卸一分，腰上加一分。</p>
+  <p>第五百八十三笔。</p>
+  <p>背上热开一条，热得比前几日那几笔都宽。他咬着牙，没有出声，气从牙缝里出去，出去的时候带了一点响。</p>
+  <p>“你还手。”黑脸的说。</p>
+  <p>“不还。”</p>
+  <p>“不还就让开。”</p>
+  <p>“不让。”</p>
+  <p>黑脸的把锹把换到左手，往前一步。里正从后头过来，板子横在两个人中间。</p>
+  <p>“砖清得。”里正说，“窝清不得。”</p>
+  <p>“里正，你也是吃庄上的粮。”</p>
+  <p>“我吃庄上的粮，记的是坡上的口。”</p>
+  <p>里正把板子翻开，翻到最后一页，“砖有数，一千一百八十块，一块一块数出来的，数在板上。窝没有数。</p>
+  <p>窝不在册上，也不在砖数里。”</p>
+  <p>“不在数里的东西，才该清。”</p>
+  <p>“这个凹是谁留的。”黑脸的问。</p>
+  <p>“我。”</p>
+  <p>“你凭什么留。”</p>
+  <p>“砖是我数的，凹是我抽的，三块砖是我搬的。”他说，“我搬的，我认。”</p>
+  <p>“你搬的，就是你偷的。”</p>
+  <p>“偷的要藏。”他说，“我摆在明处，摆了一夜，谁路过都瞧得见。”</p>
+  <p>“不在数里的东西，清了也没人认。”里正说，“你今日填了，明日有人来问：三个窝哪去了。你拿什么答。</p>
+  <p>你说填了，人家问你凭什么填。你手里有一张纸吗。”</p>
+  <p>黑脸的把锹把往地上一顿。冻土硬，顿出一声闷响。</p>
+  <p>“清一半。”黑脸的说。</p>
+  <p>“一半也不清。”里正说。</p>
+  <p>阿石从坡下跑上来，跑到砖堆边，两只手撑着膝盖，气在肘上散开。</p>
+  <p>他通脉一重，一重的气走到肘就断了，像绳头散开，攥不住，跑三里就要撑着喘。</p>
+  <p>“你们别动那个碗。”阿石说。</p>
+  <p>黑脸的瞧了他一眼，没有理他。</p>
+  <p>他把稻草往窝里塞，塞了一半，塞不下去了——窝里那一层稻草是压实的，压得很平，是从底下往上铺的，不是随手堆的。</p>
+  <p>“这窝是谁铺的。”黑脸的问。</p>
+  <p>没有人答。</p>
+  <p>黑脸的把剩下的一半稻草扔在地上，用脚踢散，踢得满坡都是。</p>
+  <p>他拎起杠子，往垛上敲了两下，砖垛晃了一下，最上头一块砖滑下来，摔成两半。</p>
+  <p>“走。”黑脸的说。</p>
+  <p>四个人顺着坡道下去。走到坡道口，黑脸的回头瞧了一眼，瞧的是那个凹。</p>
+  <p>他蹲下去，把被踢散的砖一块一块摆回垛脚。</p>
+  <p>摆一块，数一块；数到第七块，背上那条疼得分成两股，一股在肩胛，一股在腰。他停了一下，接着摆。</p>
+  <p>阿石蹲在旁边。“疼不疼。”</p>
+  <p>“疼。”他说，“数砖的时候，疼分成两股；不数，就合成一股。”</p>
+  <p>风把踢散的稻草吹得贴在地上，一根一根，贴得很紧。阿石蹲下去捡，捡一把，风又吹走一半。</p>
+  <p>他把碗捡起来。碗沿缺了一块釉，缺口是新的，白茬。他用袖子把碗擦了一遍，擦完，翻过来，碗口朝下，扣回原来的位置。</p>
+  <p>“还扣着。”阿石问，“人都来踢过了。”</p>
+  <p>“扣着。”他说，“扣着，来取的人才知道碗还在。”</p>
+  <p>“这一下，记不记。”里正问。</p>
+  <p>“记。”他说，“记日子，记家伙，不记人。”</p>
+  <p>里正在板上添了一行：十月十九，锹把一下，后背。字写完，他把炭条在板边上磕了一下，磕掉炭灰。</p>
+  <p>天黑得早。坡上煮了一锅薯，薯是柳阿棠的，锅是棚下的。他吃了两个，剩下的留在锅里，用一块石头压住锅盖。</p>
+  <p>入夜，他坐在凹边。枣木棍横在膝上，背靠着垛。背上那条疼了一日，到夜里钝了，钝成一块，像贴了一片冷铁。</p>
+  <p>他把锅里剩的两个薯捞出来，放在凹边的砖上，用一片瓦盖住。薯是凉的；凉薯压不住饿，可手上有东西，坐着不空。</p>
+  <p>柳阿棠把灯从枣树上取下来，挪到砖堆东边一丈远的地方，灯挂在枣树最矮的那根枝上。</p>
+  <p>灯光斜过来，照到凹口，照不到凹里头。</p>
+  <p>“照一半。”柳阿棠说。</p>
+  <p>“一半够了。”他说，“全照见，来的人就不敢进来。”</p>
+  <p>子时前后，坡道上有人上来。</p>
+  <p>不是庄丁。那人走得很轻，脚是光着的，踩在冻土上，一步一顿。走到砖堆西边，停下，蹲下去，用手在地上摸。</p>
+  <p>他没有动。手里握着枣木棍，握得不紧。</p>
+  <p>那人摸到砖堆西边那块缺了角的砖，摸到碗沿的缺口，手指头在缺口上停了一下。然后他抬起头。</p>
+  <p>是个半大孩子，十四五岁，脸只有一半在月光里。下巴尖，嘴唇裂了两道。两只手冻得张不开，指头是弯的，弯着往前伸。</p>
+  <p>“碗在这儿。”他说。</p>
+  <p>孩子没有出声。他把碗拿起来，两只手捧着，捧到胸口。</p>
+  <p>“碗口朝下扣着，是给来取的人留的话。”他说，“扣着，就是还在。”</p>
+  <p>孩子点了一下头。</p>
+  <p>他把三块砖往旁边挪了半尺，凹口宽了一截，风灌进去少一些。</p>
+  <p>“往里坐。”他说，“背对着风。”</p>
+  <p>“锅里有薯。”他又说，“压着石头的那口锅，掀开就有。凉的，能吃。”</p>
+  <p>孩子没有动。喉头动了一下。</p>
+  <p>“我不白给。”他说，“你取了碗，明日把锅盖压回去。压石头，压正。”</p>
+  <p>孩子点了一下头。他没有去掀锅，也没有坐。他从怀里摸出一样东西，放在砖上。</p>
+  <p>一片瓦。瓦是青的，缺了一个角，瓦面上用炭画了三道杠，一横一横，画得很直。</p>
+  <p>“三个窝。”孩子说。声音哑，像很久没有说过话。</p>
+  <p>“三道。”他说，“三个人。”</p>
+  <p>孩子没有答。他把碗抱紧了一点，转身往坡下去。走了几步，又停下。</p>
+  <p>“还有两个。”孩子说。</p>
+  <p>说完就走了。脚步很轻，走到坡道口，拐进窑后那条沟，沟里有水，水面上结着冰，冰碎了，响了一声。</p>
+  <p>他坐在凹边，把那片瓦拿起来。瓦是凉的，炭画的三道杠被手指头蹭花了一道，剩下两道半。</p>
+  <p>他把瓦收进油布包，包好，塞在怀里。</p>
+  <p>板上没有记这件事。砖数、稻草、碗、缺了的釉，都能记；来的人不能记。</p>
+  <p>记在板上，就是记一个人；坡上的板只记口，不记人。</p>
+  <p>天快亮的时候，风停了。坡下的窑口有一点火星，很小，一会儿亮，一会儿暗。</p>
+  <p>他把枣木棍立起来，撑着起身。背上那条钝了一夜，站起来的时候又活了，从肩胛一直疼到腰。</p>
+  <p>里正上来的时候，天已经亮了一半。他把板子摊在垛上，先数稻草。</p>
+  <p>“少了。”里正说，“三个窝的稻草，少了半捆。”</p>
+  <p>“风刮走一半，人踢散一半。”他说。</p>
+  <p>“补不补。”</p>
+  <p>“补。”他说，“场院的稻草还有两捆。今日补一捆，剩一捆留着下雪。”</p>
+  <p>里正在板上记了一行：十月十九，稻草少半捆，补一捆。写完，笔尖在板上顿了顿。</p>
+  <p>“人不记？”里正问。</p>
+  <p>“人不记。”</p>
+  <p>里正把板子合上，夹回腋下。</p>
+  <p>砖堆东边的凹还在，三块砖挪开了半尺，凹里有一个人坐过的印子，很浅。</p>
+  <p>三道杠，三个窝；来的是一个人，说还有两个。他把这三样在心里排了一行，排完，没有写下来。</p>
+  <p>他弯腰，把三块砖搬回去，搬到最后一块，停了一下，又把它往外挪了半尺。</p>
+  <p>风灌进来，绕过砖角，弱了一半。</p>
+  <p>第九百二十八章 完</p>
+</div>
+<script>
+
+(function(){
+  /* ===== 沉浸阅读工具栏：触屏呼出，轻点显示/隐藏 ===== */
+  var TOTAL=950;
+  var m=location.pathname.match(/gudo-(\d+)/);
+  var n=(m?parseInt(m[1],10):1)||1;
+  var h1=document.querySelector(".wrap h1");
+  var title=h1?h1.textContent.trim():("第"+n+"章");
+
+  var top=document.createElement("div");top.id="topBar";
+  top.innerHTML='<a class="rbtn" href="catalog.html">← 目录</a>'+
+    '<span class="tb-title">'+title+'</span>'+
+    '<span class="tb-spacer"></span>';
+  document.body.appendChild(top);
+
+  var bot=document.createElement("div");bot.id="botBar";
+  bot.innerHTML='<div class="row" id="progRow">'+
+      '<span id="rCh">第'+n+'章</span>'+
+      '<input id="rProg" type="range" min="0" max="1000" value="0" step="1">'+
+      '<span id="rPct">0%</span></div>'+
+    '<div class="row">'+
+      (n>1?'<a class="rbtn" href="gudo-'+(n-1)+'.html">上一章</a>':'<span class="rbtn off">开篇</span>')+
+      '<span id="__bmSlot"></span>'+
+      (n<TOTAL?'<a class="rbtn" href="gudo-'+(n+1)+'.html">下一章</a>':'<span class="rbtn off">尾章</span>')+
+    '</div>';
+  document.body.appendChild(bot);
+
+  /* 阅读进度条：滚动同步，拖动跳转 */
+  var pr=document.getElementById("rProg"),pc=document.getElementById("rPct");
+  var pt=null,dragging=false;
+  function upd(){
+    var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+    var p=h>0?Math.round(document.documentElement.scrollTop/h*100):0;
+    if(!dragging)pr.value=p;
+    pc.textContent=p+"%";
+  }
+  pr.addEventListener("pointerdown",function(){dragging=true;clearTimeout(pt);});
+  pr.addEventListener("input",function(){
+    var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+    if(h>0)window.scrollTo(0,h*this.value/100);
+    pc.textContent=this.value+"%";
+  });
+  pr.addEventListener("pointerup",function(){setTimeout(function(){dragging=false;},180);});
+  pr.addEventListener("pointercancel",function(){setTimeout(function(){dragging=false;},180);});
+  addEventListener("scroll",function(){
+    upd();
+    clearTimeout(pt);
+    pt=setTimeout(function(){if(!dragging)hide();},2600);
+  },{passive:true});
+
+  /* 触屏呼出 / 4 秒收回 */
+  var t=null;
+  function show(){
+    document.body.classList.add("ui-show");
+    clearTimeout(t);
+    t=setTimeout(hide,3800);
+  }
+  function hide(){
+    document.body.classList.remove("ui-show");
+    clearTimeout(t);
+  }
+
+  /* 翻页：只有「横向滑动」（>64px 且横向明显占优）才翻章；轻点只开关工具栏。
+     不再用「点侧边就翻页」，避免误点一下就莫名跳章。 */
+  var sx=0,sy=0,stk=false,moved=false;
+  document.body.addEventListener("pointerdown",function(e){
+    if(e.target.closest("#topBar,#botBar,input,button,a"))return;
+    sx=e.clientX||0;sy=e.clientY||0;stk=true;moved=false;
+  },{passive:true});
+  document.body.addEventListener("pointermove",function(e){
+    if(!stk)return;
+    if(Math.abs((e.clientX||0)-sx)>10||Math.abs((e.clientY||0)-sy)>10)moved=true;
+  },{passive:true});
+  document.body.addEventListener("pointerup",function(e){
+    if(!stk)return;stk=false;
+    var dx=(e.clientX||0)-sx,dy=(e.clientY||0)-sy;
+    if(Math.abs(dx)>=64&&Math.abs(dx)>Math.abs(dy)*1.6){
+      if(dx<0&&n<TOTAL){location.href="gudo-"+(n+1)+".html";return;}
+      if(dx>0&&n>1){location.href="gudo-"+(n-1)+".html";return;}
+    }
+    if(!moved){if(document.body.classList.contains("ui-show"))hide();else show();}
+  },{passive:true});
+  addEventListener("resize",upd);
+  addEventListener("orientationchange",function(){setTimeout(upd,300);});
+  upd();
+})();
+
+(function(){
+  /* ===== 进度与书签：每本书只有两格 =====
+     ① auto   自动存档位：读到哪里自动记，无需操作
+     ② manual 手动书签位：点一下按钮钉住，全书共享这一个
+     进页面时绝不擅自跳转，只给提示；只有从「续读/书签」入口进来才定位。 */
+  var RKEY="hugo_reader_v1";
+  var mm=location.pathname.match(/gudo-(\d+)/);
+  var CH=(mm?parseInt(mm[1],10):1)||1;
+  var h1=document.querySelector(".wrap h1");
+  var TITLE=h1?h1.textContent.trim():("第"+CH+"章");
+
+  function migrate(d){
+    if(!d.auto&&!d.manual&&(d.bookmark||d.resume||d.chapters)){
+      var nd={};
+      if(d.resume&&d.resume.ch){nd.auto={ch:d.resume.ch,pct:d.resume.pct|0,t:d.resume.t||0};}
+      if(d.bookmark&&d.bookmark.ch){nd.manual={ch:d.bookmark.ch,pct:d.bookmark.pct|0,t:d.bookmark.t||0};}
+      return nd;
+    }
+    return d;
+  }
+  function loadR(){
+    var d={};
+    try{d=JSON.parse(localStorage.getItem(RKEY))||{}}catch(e){d={}}
+    var o=migrate(d);
+    if(o!==d){try{localStorage.setItem(RKEY,JSON.stringify(o))}catch(e){}}
+    return o;
+  }
+  function saveR(d){try{localStorage.setItem(RKEY,JSON.stringify(d))}catch(e){}}
+  function maxH(){var h=document.documentElement;return h.scrollHeight-h.clientHeight;}
+  function scrollToPct(p){var h=maxH();if(h>0)window.scrollTo(0,Math.round(h*p/100));}
+
+  var cur=loadR();
+  var A=cur.auto||null, B=cur.manual||null;
+  var hash=location.hash;
+
+  /* 只在带 #auto / #manual 进来时定位；多点几次，等版式稳定，避免“跳歪” */
+  var restoring=false;
+  function restore(p){
+    if(!(p>0))return;
+    restoring=true;
+    [0,90,220,420,700].forEach(function(dt){
+      setTimeout(function(){if(restoring)scrollToPct(p);},dt);
+    });
+    setTimeout(function(){restoring=false;},960);
+  }
+  addEventListener("wheel",function(){restoring=false;},{passive:true,once:true});
+  addEventListener("touchstart",function(){restoring=false;},{passive:true,once:true});
+
+  if(hash==="#manual"&&B&&B.ch===CH&&B.pct>0){restore(B.pct);}
+  else if(hash==="#auto"&&A&&A.ch===CH&&A.pct>0){restore(A.pct);}
+  else{
+    var wrap=document.querySelector(".wrap");
+    if(B&&B.ch&&B.ch!==CH){
+      var x=document.createElement("div");x.className="resume-tip";
+      x.innerHTML="🔖 书签在 <a href='gudo-"+B.ch+".html#manual'>第"+B.ch+"章</a>（钉在 "+B.pct+"%）";
+      wrap.prepend(x);
+    }
+    if(A&&A.ch===CH&&A.pct>=3&&A.pct<97){
+      var tip=document.createElement("div");tip.className="resume-tip";
+      tip.innerHTML="📌 上次读至 "+A.pct+"% · <a href='javascript:void(0)' id='resumeGo'>回到原位</a>";
+      wrap.prepend(tip);
+      document.getElementById("resumeGo").onclick=function(){tip.remove();scrollToPct(A.pct);};
+    }
+    if(B&&B.ch===CH&&B.pct>0){
+      var btip=document.createElement("div");btip.className="resume-tip";
+      btip.innerHTML="🔖 本章书签：钉在 "+B.pct+"% · <a href='javascript:void(0)' id='bmGo'>回到书签</a>";
+      wrap.prepend(btip);
+      document.getElementById("bmGo").onclick=function(){btip.remove();scrollToPct(B.pct);};
+    }
+  }
+
+  /* 自动存档：随滚动更新（节流 1.2s），离开页面再记一次 */
+  var timer=null;
+  function record(){
+    var mh=maxH();if(mh<=0)return;
+    var p=Math.min(100,Math.round(document.documentElement.scrollTop/mh*100));
+    var d=loadR();d.auto={ch:CH,pct:p,t:Date.now()};saveR(d);
+  }
+  addEventListener("scroll",function(){if(timer)return;timer=setTimeout(function(){timer=null;record();},1200)},{passive:true});
+  addEventListener("beforeunload",record);
+  setTimeout(record,800);
+
+  /* 手动书签：一键钉住 / 再点清除（全书仅此一格） */
+  var btn=document.createElement("button");btn.className="bookmark-btn";
+  function paint(){
+    var b=(loadR().manual)||null;
+    if(b&&b.ch===CH&&b.pct>0)btn.textContent="🔖 书签 "+b.pct+"%";
+    else if(b&&b.ch)btn.textContent="🔖 书签·第"+b.ch+"章";
+    else btn.textContent="🔖 书签";
+  }
+  document.getElementById("__bmSlot").appendChild(btn);
+  paint();
+  btn.onclick=function(){
+    var mh=maxH();
+    var p=mh>0?Math.min(100,Math.round(document.documentElement.scrollTop/mh*100)):0;
+    var d=loadR();
+    if(d.manual&&d.manual.ch===CH&&Math.abs((d.manual.pct||0)-p)<=2){
+      delete d.manual;saveR(d);paint();
+      btn.textContent="已清除书签";setTimeout(paint,1400);
+    }else{
+      d.manual={ch:CH,pct:p,t:Date.now()};saveR(d);paint();
+      btn.textContent="✓ 已存书签 "+p+"%";setTimeout(paint,1600);
+    }
+  };
+})();
+
+</script>
+</body>
+</html>
